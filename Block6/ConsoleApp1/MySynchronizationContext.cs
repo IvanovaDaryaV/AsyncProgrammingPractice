@@ -57,7 +57,7 @@
         Console.ResetColor();
 
         // Добавляем сообщение в очередь -> отправляем на выполнение
-        Message message = new Message(d, state);
-        MessageListener.AddMessage(message);
+        //Message message = new Message(d, state);
+        //MessageListener.AddMessage(message);
     }
 }
