@@ -1,0 +1,63 @@
+﻿internal class MySynchronizationContext : SynchronizationContext
+{
+    /// <summary>
+    /// Отвечает за уведомление о начале операции.
+    /// </summary>
+    /// <remarks>
+    /// Контекст синхронизации вызывает этот метод автоматически
+    /// только для методов async void.
+    /// </remarks>
+    public override void OperationStarted()
+    {
+        Console.BackgroundColor = ConsoleColor.DarkGreen;
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine("Операция начата");
+        Console.ResetColor();
+    }
+
+    /// <summary>
+    /// Отвечает за уведомление о завершении операции.
+    /// </summary>
+    /// <remarks>
+    /// Контекст синхронизации вызывает этот метод автоматически
+    /// только для методов async void.
+    /// </remarks>
+    public override void OperationCompleted()
+    {
+        Console.BackgroundColor = ConsoleColor.DarkGreen;
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine("Операция завершена");
+        Console.ResetColor();
+    }
+
+    /// <summary>
+    /// Отправляет асинхронное сообщение в контекст синхронизации.
+    /// </summary>
+    /// <remarks>
+    /// Не ждет окончания работы делегата для собственного 
+    /// завершения, в отличие от Send.
+    /// </remarks>
+    public override void Post(SendOrPostCallback d, object state)
+    {
+        // Отправляем задачу через отдельный поток
+        new Thread(() => d(state))
+        {
+            Name = "test thread"
+        }.Start();
+    }
+
+    /// <summary>
+    /// Отправляет синхронное сообщение в контекст синхронизации.
+    /// </summary>
+    public override void Send(SendOrPostCallback d, object state)
+    {
+        Console.BackgroundColor = ConsoleColor.Red;
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine($"Send выполнился");
+        Console.ResetColor();
+
+        // Добавляем сообщение в очередь -> отправляем на выполнение
+        Message message = new Message(d, state);
+        MessageListener.AddMessage(message);
+    }
+}
