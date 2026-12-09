@@ -23,6 +23,7 @@ async Task ApplicationMain()
         $"имя: \"{Thread.CurrentThread.Name}\", " +
         $"является потоком из пула: {Thread.CurrentThread.IsThreadPoolThread}");
 
+    // Засчет ConfigureAwait(false) продолжаем выполнение в рабочем потоке пула потоков
     var factorial = await Task.Run(() => GetFactorial(10));
     Console.WriteLine($"Вычесленный факториал: {factorial}");
 

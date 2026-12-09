@@ -36,6 +36,7 @@
     /// <remarks>
     /// Не ждет окончания работы делегата для собственного 
     /// завершения, в отличие от Send.
+    /// Продолжение планируется через этот метод.
     /// </remarks>
     public override void Post(SendOrPostCallback d, object state)
     {
